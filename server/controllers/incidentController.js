@@ -64,14 +64,10 @@ export const getIncidents = asyncHandler(async (req, res) => {
 });
 
 export const loadDemoIncidents = asyncHandler(async (_req, res) => {
-  if (await Incident.exists({})) {
-    throw httpError(409, "Demo incidents can only be loaded into an empty workspace");
-  }
-
   const day = 24 * 60 * 60 * 1000;
   const now = Date.now();
   // Stable IDs make concurrent seed requests collide instead of duplicating the batch.
-  const incidents = await Incident.insertMany([
+  const demoFixtures = [
     {
       _id: "000000000000000000000001",
       title: "Phishing credential lure",
@@ -149,7 +145,23 @@ export const loadDemoIncidents = asyncHandler(async (_req, res) => {
       assignedAnalyst: "Demo Analyst",
       reportedAt: new Date(now - 7 * day),
     },
-  ]);
+  ];
+  const existingIds = await Incident.distinct("_id", {
+    _id: { $in: demoFixtures.map(({ _id }) => _id) },
+  });
+  const existingIdSet = new Set(existingIds.map((id) => id.toString()));
+  const missingFixtures = demoFixtures.filter(({ _id }) => !existingIdSet.has(_id));
+
+  if (!missingFixtures.length) {
+    return res.json({
+      success: true,
+      count: 0,
+      data: [],
+      message: "Demo incidents are already loaded",
+    });
+  }
+
+  const incidents = await Incident.insertMany(missingFixtures);
 
   await Activity.insertMany(
     incidents.map((incident) => ({

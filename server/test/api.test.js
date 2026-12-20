@@ -52,22 +52,25 @@ test("demo incident loading requires authentication", async () => {
   });
 });
 
-test("demo data inserts seven fictional incidents only into an empty workspace", async (t) => {
-  const originalExists = Incident.exists;
+test("demo data adds missing fictional incidents without replacing existing records", async (t) => {
+  const originalDistinct = Incident.distinct;
   const originalInsertMany = Incident.insertMany;
   const originalActivityInsertMany = Activity.insertMany;
   let insertedActivities = [];
   let incidentInsertCalls = 0;
+  let existingDemoIds = new Set();
 
   t.after(() => {
-    Incident.exists = originalExists;
+    Incident.distinct = originalDistinct;
     Incident.insertMany = originalInsertMany;
     Activity.insertMany = originalActivityInsertMany;
   });
 
-  Incident.exists = async () => null;
+  Incident.distinct = async (_field, filter) =>
+    filter._id.$in.filter((id) => existingDemoIds.has(id));
   Incident.insertMany = async (documents) => {
     incidentInsertCalls += 1;
+    documents.forEach(({ _id }) => existingDemoIds.add(_id));
     return documents.map((document) => ({ ...document }));
   };
   Activity.insertMany = async (documents) => {
@@ -99,15 +102,26 @@ test("demo data inserts seven fictional incidents only into an empty workspace",
   assert.equal(new Set(response.body.data.map(({ _id }) => _id)).size, 7);
   assert.equal(insertedActivities.length, 7);
 
-  Incident.exists = async () => ({ _id: "existing-incident" });
-  let conflict;
+  existingDemoIds = new Set([...existingDemoIds].slice(0, 2));
   await loadDemoIncidents({}, response, (error) => {
-    conflict = error;
+    nextError = error;
   });
 
-  assert.equal(conflict.statusCode, 409);
-  assert.equal(incidentInsertCalls, 1);
-  assert.equal(response.body.count, 7);
+  assert.equal(nextError, undefined);
+  assert.equal(response.statusCode, 201);
+  assert.equal(response.body.count, 5);
+  assert.equal(incidentInsertCalls, 2);
+  assert.equal(insertedActivities.length, 5);
+
+  response.statusCode = 200;
+  await loadDemoIncidents({}, response, (error) => {
+    nextError = error;
+  });
+
+  assert.equal(nextError, undefined);
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.body.count, 0);
+  assert.equal(incidentInsertCalls, 2);
 });
 
 test("registration validates password length before accessing the database", async () => {
