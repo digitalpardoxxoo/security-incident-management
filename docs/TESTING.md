@@ -58,6 +58,7 @@ After both Vercel projects are deployed:
 ## Independent UI Verification
 
 - Confirm dashboard statistics match the API response.
+- In an empty workspace, load demo incidents and confirm seven records and their creation activities appear. Confirm the button is hidden when filters are active and the API refuses to load demo data into a non-empty workspace without changing existing records.
 - Open **How it works** and verify the workflow explanation, chart labels and sample-data note are clear at desktop and mobile widths.
 - Confirm create and edit forms persist values.
 - Confirm changing status and severity creates timeline entries.

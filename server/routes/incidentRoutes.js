@@ -6,6 +6,7 @@ import {
   getDashboard,
   getIncident,
   getIncidents,
+  loadDemoIncidents,
   updateIncident,
 } from "../controllers/incidentController.js";
 import { validateObjectId } from "../middleware/validateObjectId.js";
@@ -16,6 +17,7 @@ const router = express.Router();
 
 router.use(authenticate, requireDB);
 router.get("/dashboard", getDashboard);
+router.post("/demo-data", loadDemoIncidents);
 router.route("/").get(getIncidents).post(createIncident);
 router.route("/:id").get(validateObjectId, getIncident).patch(validateObjectId, updateIncident).delete(validateObjectId, deleteIncident);
 router.post("/:id/notes", validateObjectId, addNote);

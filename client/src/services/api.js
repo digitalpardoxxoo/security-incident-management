@@ -26,6 +26,7 @@ export const authApi = {
 export const incidentApi = {
   dashboard: () => api.get("/incidents/dashboard"),
   list: (params) => api.get("/incidents", { params }),
+  loadDemoData: () => api.post("/incidents/demo-data"),
   get: (id) => api.get(`/incidents/${id}`),
   create: (payload) => api.post("/incidents", payload),
   update: (id, payload) => api.patch(`/incidents/${id}`, payload),

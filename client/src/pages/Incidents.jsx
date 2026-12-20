@@ -9,6 +9,8 @@ export default function Incidents() {
   const [incidents, setIncidents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [demoError, setDemoError] = useState("");
+  const [loadingDemo, setLoadingDemo] = useState(false);
 
   const query = {
     search: params.get("search") || "",
@@ -20,12 +22,30 @@ export default function Incidents() {
   async function load() { setLoading(true); setError(""); try { const res = await incidentApi.list(query); setIncidents(res.data.data); } catch (err) { setError(err.response?.data?.message || "Unable to load incidents"); } finally { setLoading(false); } }
   useEffect(() => { load(); }, [params]);
 
+  async function loadDemoData() {
+    setLoadingDemo(true);
+    setDemoError("");
+    try {
+      const res = await incidentApi.loadDemoData();
+      setIncidents(res.data.data);
+    } catch (err) {
+      if (err.response?.status === 409) {
+        await load();
+      } else {
+        setDemoError(err.response?.data?.message || "Unable to load demo incidents");
+      }
+    } finally {
+      setLoadingDemo(false);
+    }
+  }
+
   function update(key, value) {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value); else next.delete(key);
     setParams(next);
   }
   function clear() { setParams({}); }
+  const hasFilters = Boolean(query.search || query.severity || query.status);
 
   return (
     <div className="mx-auto max-w-[1500px] p-5 pt-16 lg:p-8 lg:pt-8">
@@ -37,7 +57,28 @@ export default function Incidents() {
         <select value={query.sort} onChange={(e) => update("sort", e.target.value)} className="input"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
         <button onClick={clear} className="flex items-center justify-center gap-1 rounded-lg border border-line px-3 text-sm text-slate-400 hover:text-white"><X className="h-4 w-4" />Clear</button>
       </div>
-      {loading ? <Loading /> : error ? <ErrorState message={error} retry={load} /> : !incidents.length ? <EmptyState title="No incidents found" text="Adjust filters or create a new incident." /> : (
+      {loading ? <Loading /> : error ? <ErrorState message={error} retry={load} /> : !incidents.length ? (
+        <div className="space-y-4">
+          <EmptyState
+            title={hasFilters ? "No incidents found" : "No incidents yet"}
+            text={hasFilters ? "Adjust filters or create a new incident." : "Create your own incident or load fictional demo data."}
+          />
+          {!hasFilters && (
+            <div className="text-center">
+              {demoError && <p className="mb-3 text-sm text-red-300">{demoError}</p>}
+              <button
+                type="button"
+                onClick={loadDemoData}
+                disabled={loadingDemo}
+                className="rounded-lg border border-cyan/40 px-4 py-2.5 text-sm font-semibold text-cyan hover:bg-cyan/10 disabled:opacity-60"
+              >
+                {loadingDemo ? "Loading demo incidents..." : "Load 7 demo incidents"}
+              </button>
+              <p className="mt-2 text-xs text-slate-500">Only available while the shared workspace is empty.</p>
+            </div>
+          )}
+        </div>
+      ) : (
         <div className="overflow-x-auto rounded-xl border border-line bg-panel">
           <table className="w-full min-w-[900px] text-left"><thead className="border-b border-line text-xs uppercase text-slate-500"><tr><th className="px-5 py-3">Incident</th><th className="px-4 py-3">Severity</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Affected IP</th><th className="px-4 py-3">Analyst</th><th className="px-4 py-3">Reported</th></tr></thead>
             <tbody className="divide-y divide-line">{incidents.map((incident) => <tr key={incident._id} className="text-sm hover:bg-white/[0.02]"><td className="px-5 py-4"><Link to={`/incidents/${incident._id}`} className="font-medium hover:text-cyan">{incident.title}</Link><p className="mt-1 text-xs text-slate-500">{incident.category}</p></td><td className="px-4 py-4"><Badge value={incident.severity} /></td><td className="px-4 py-4"><Badge value={incident.status} /></td><td className="px-4 py-4 font-mono text-xs text-slate-300">{incident.affectedIp}</td><td className="px-4 py-4 text-slate-300">{incident.assignedAnalyst}</td><td className="px-4 py-4 text-slate-400">{new Date(incident.reportedAt).toLocaleString()}</td></tr>)}</tbody>

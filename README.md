@@ -17,9 +17,9 @@ SentinelDesk is a MERN security incident management application for security ope
 1. Open **How it works** to see what SentinelDesk does and the report → triage → investigate → resolve workflow.
 2. Register with your email and a 12–72 UTF-8-byte password, or sign in to your existing account.
 3. Visit **Overview** for live incident counts, severity/status charts and recently reported cases.
-4. Open **Incidents** to search and filter the incident queue.
+4. Open **Incidents** to search and filter the incident queue. In an empty workspace, choose **Load 7 demo incidents** to add fictional examples without replacing any data.
 5. Choose **Create incident**, fill out the required incident details and save.
-6. Open that record to add investigation notes, edit severity/status, review the activity timeline, or delete it. Sign out from the sidebar when finished.
+6. Open a record to add investigation notes, edit severity/status, review the activity timeline, or delete it. Sign out from the sidebar when finished.
 
 The guide page's chart values are illustrative. Charts on the Operations Overview use the connected database data.
 
@@ -120,6 +120,7 @@ The root `render.yaml` remains available for a Render Blueprint deployment. Conf
 | GET | `/api/auth/me` | Current signed-in user |
 | GET | `/api/incidents/dashboard` | Dashboard aggregations and recent incidents |
 | GET | `/api/incidents` | Incident list; supports `search`, `severity`, `status` and `sort` |
+| POST | `/api/incidents/demo-data` | Add seven fictional incidents only when the shared workspace is empty |
 | GET | `/api/incidents/:id` | Incident and activity timeline |
 | POST | `/api/incidents` | Create incident |
 | PATCH | `/api/incidents/:id` | Update incident |

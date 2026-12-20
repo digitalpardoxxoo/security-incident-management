@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 process.env.NODE_ENV = "test";
 process.env.JWT_SECRET = "test-secret-with-at-least-32-characters";
 const { default: app } = await import("../app.js");
+const { loadDemoIncidents } = await import("../controllers/incidentController.js");
+const { default: Incident } = await import("../models/Incident.js");
+const { default: Activity } = await import("../models/Activity.js");
 
 let server;
 let baseUrl;
@@ -35,6 +38,76 @@ test("incident endpoints require authentication before handling IDs", async () =
     success: false,
     message: "Authentication required",
   });
+});
+
+test("demo incident loading requires authentication", async () => {
+  const response = await fetch(`${baseUrl}/api/incidents/demo-data`, {
+    method: "POST",
+  });
+
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), {
+    success: false,
+    message: "Authentication required",
+  });
+});
+
+test("demo data inserts seven fictional incidents only into an empty workspace", async (t) => {
+  const originalExists = Incident.exists;
+  const originalInsertMany = Incident.insertMany;
+  const originalActivityInsertMany = Activity.insertMany;
+  let insertedActivities = [];
+  let incidentInsertCalls = 0;
+
+  t.after(() => {
+    Incident.exists = originalExists;
+    Incident.insertMany = originalInsertMany;
+    Activity.insertMany = originalActivityInsertMany;
+  });
+
+  Incident.exists = async () => null;
+  Incident.insertMany = async (documents) => {
+    incidentInsertCalls += 1;
+    return documents.map((document) => ({ ...document }));
+  };
+  Activity.insertMany = async (documents) => {
+    insertedActivities = documents;
+    return documents;
+  };
+
+  const response = {
+    statusCode: 200,
+    status(code) {
+      this.statusCode = code;
+      return this;
+    },
+    json(body) {
+      this.body = body;
+      return this;
+    },
+  };
+  let nextError;
+
+  await loadDemoIncidents({}, response, (error) => {
+    nextError = error;
+  });
+
+  assert.equal(nextError, undefined);
+  assert.equal(response.statusCode, 201);
+  assert.equal(response.body.count, 7);
+  assert.equal(response.body.data.length, 7);
+  assert.equal(new Set(response.body.data.map(({ _id }) => _id)).size, 7);
+  assert.equal(insertedActivities.length, 7);
+
+  Incident.exists = async () => ({ _id: "existing-incident" });
+  let conflict;
+  await loadDemoIncidents({}, response, (error) => {
+    conflict = error;
+  });
+
+  assert.equal(conflict.statusCode, 409);
+  assert.equal(incidentInsertCalls, 1);
+  assert.equal(response.body.count, 7);
 });
 
 test("registration validates password length before accessing the database", async () => {

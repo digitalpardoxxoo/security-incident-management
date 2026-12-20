@@ -63,6 +63,106 @@ export const getIncidents = asyncHandler(async (req, res) => {
   res.json({ success: true, count: incidents.length, data: incidents });
 });
 
+export const loadDemoIncidents = asyncHandler(async (_req, res) => {
+  if (await Incident.exists({})) {
+    throw httpError(409, "Demo incidents can only be loaded into an empty workspace");
+  }
+
+  const day = 24 * 60 * 60 * 1000;
+  const now = Date.now();
+  // Stable IDs make concurrent seed requests collide instead of duplicating the batch.
+  const incidents = await Incident.insertMany([
+    {
+      _id: "000000000000000000000001",
+      title: "Phishing credential lure",
+      description: "Fictional training report; no real system or user was affected.",
+      severity: "High",
+      status: "Investigating",
+      affectedIp: "192.0.2.10",
+      category: "Phishing",
+      assignedAnalyst: "Demo Analyst",
+      reportedAt: new Date(now - day),
+    },
+    {
+      _id: "000000000000000000000002",
+      title: "Suspicious PowerShell activity",
+      description: "Simulated endpoint alert for a tabletop exercise.",
+      severity: "High",
+      status: "New",
+      affectedIp: "198.51.100.12",
+      category: "Endpoint",
+      assignedAnalyst: "Demo Analyst",
+      reportedAt: new Date(now - 2 * day),
+    },
+    {
+      _id: "000000000000000000000003",
+      title: "Repeated failed VPN sign-ins",
+      description: "Fictional authentication alert for demonstration purposes.",
+      severity: "Medium",
+      status: "Investigating",
+      affectedIp: "203.0.113.24",
+      category: "Access Control",
+      assignedAnalyst: "Demo Analyst",
+      reportedAt: new Date(now - 3 * day),
+    },
+    {
+      _id: "000000000000000000000004",
+      title: "Test malware alert quarantined",
+      description: "Simulated malware alert; the fictional file was quarantined.",
+      severity: "Critical",
+      status: "Resolved",
+      affectedIp: "192.0.2.33",
+      category: "Malware",
+      assignedAnalyst: "Demo Analyst",
+      reportedAt: new Date(now - 4 * day),
+    },
+    {
+      _id: "000000000000000000000005",
+      title: "Unapproved USB device reported",
+      description: "Fictional policy report for security workflow demonstration.",
+      severity: "Medium",
+      status: "New",
+      affectedIp: "198.51.100.44",
+      category: "Policy Violation",
+      assignedAnalyst: "Demo Analyst",
+      reportedAt: new Date(now - 5 * day),
+    },
+    {
+      _id: "000000000000000000000006",
+      title: "Simulated DNS beacon alert",
+      description: "Tabletop exercise alert; no real network activity occurred.",
+      severity: "High",
+      status: "Resolved",
+      affectedIp: "203.0.113.56",
+      category: "Network",
+      assignedAnalyst: "Demo Analyst",
+      reportedAt: new Date(now - 6 * day),
+    },
+    {
+      _id: "000000000000000000000007",
+      title: "Lost test laptop report",
+      description: "Fictional lost-device report created for demonstration.",
+      severity: "Low",
+      status: "New",
+      affectedIp: "192.0.2.77",
+      category: "Lost Device",
+      assignedAnalyst: "Demo Analyst",
+      reportedAt: new Date(now - 7 * day),
+    },
+  ]);
+
+  await Activity.insertMany(
+    incidents.map((incident) => ({
+      incident: incident._id,
+      type: "IncidentCreated",
+      message: `Incident "${incident.title}" was created`,
+      newValue: incident.status,
+    }))
+  );
+
+  res.status(201).json({ success: true, count: incidents.length, data: incidents });
+});
+
 export const getIncident = asyncHandler(async (req, res) => {
   const incident = await Incident.findById(req.params.id);
   if (!incident) throw httpError(404, "Incident not found");
