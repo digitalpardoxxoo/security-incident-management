@@ -10,13 +10,14 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: MONGODB_URI
+      - key: mongodb+srv://mahajanraghav537_db_user:iwHYIKRYcJWC48Rd@cluster0.zerywe2.mongodb.net/
         sync: false
       - key: CLIENT_URL
         sync: false
 
-  - type: static
+  - type: web
     name: sentineldesk-web
+    runtime: static
     rootDir: client
     buildCommand: npm install && npm run build
     staticPublishPath: dist
