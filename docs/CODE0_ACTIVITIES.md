@@ -25,3 +25,9 @@ This log records specific Code0-assisted work and how each result was independen
 - **Code0 helped with:** Drafting Render Blueprint configuration and documenting MongoDB Atlas setup, environment variables, demo steps, API routes and limitations.
 - **Independent verification:** Checked that local `.env` files remain excluded by `.gitignore`, `.env.example` contains placeholders rather than credentials, and deployment documentation distinguishes repository hosting from running the MERN services.
 - **Outcome:** The repository contains deployment instructions and a Blueprint starter. A public deployment still requires connecting the repository and configuring the user's Render and Atlas accounts.
+
+## 5. Adding authentication before public access
+
+- **Code0 helped with:** Implementing email/password registration and login, protected incident routes, secure session cookies, rate limits, and sign-out.
+- **Independent verification:** Ran `npm test` from `server`; all 8 API checks passed, including anonymous access denial, weak and bcrypt-overlong password rejection, disallowed Origin rejection and logout cookie clearing. Ran `npm run build` from `client`; Vite completed successfully.
+- **Outcome:** Incident workflows require a valid session. Security review findings about bcrypt's 72-byte input limit and client-controlled note authorship were fixed. Accounts intentionally share one demo workspace; do not use confidential incident data.

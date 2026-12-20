@@ -128,7 +128,7 @@ export const addNote = asyncHandler(async (req, res) => {
   const text = req.body.text?.trim();
   if (!text) throw httpError(400, "Investigation note text is required");
 
-  const analyst = req.body.analyst?.trim() || incident.assignedAnalyst;
+  const analyst = req.user.email;
   incident.investigationNotes.push({ text, analyst });
   await incident.save();
   await addActivity(incident._id, "NoteAdded", `${analyst} added an investigation note`, null, text);

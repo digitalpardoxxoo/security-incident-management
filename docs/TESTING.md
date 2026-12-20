@@ -4,20 +4,38 @@ Start MongoDB, the backend and frontend locally before manual end-to-end testing
 
 ## Automated Checks
 
-From `server`, run `npm test`. The suite covers `GET /api/health`, malformed incident IDs and unknown API routes. From `client`, run `npm run build` to verify the production bundle.
+From `server`, run `npm test`. The suite covers `GET /api/health`, auth validation and access control, rejected browser origins, logout cookie clearing and unknown API routes. From `client`, run `npm run build` to verify the production bundle.
+
+## Authentication Workflow
+
+With MongoDB configured and the API/client running:
+
+1. Register with a valid email and a password between 12 and 72 UTF-8 bytes.
+2. Confirm registration signs you in and loads the protected overview.
+3. Sign out; verify that navigating to the overview redirects to the login screen.
+4. Sign in with the registered credentials and confirm incident screens load.
+5. Try an incorrect password and confirm login fails without revealing whether the email is registered.
+6. Add an investigation note and confirm the author in the note/activity history is the signed-in email, regardless of any client-provided analyst value.
+7. Leave the session for over an hour or clear the session cookie; verify protected pages require signing in again.
+
+Each registered user can see and modify the shared incident workspace. Use only disposable demo data.
 
 ## API Tests
 
-1. `GET /api/health`
-2. `POST /api/incidents` with all required fields.
-3. `GET /api/incidents`
-4. `GET /api/incidents/:id`
-5. `PATCH /api/incidents/:id` with a severity change.
-6. `PATCH /api/incidents/:id` with `status: Resolved`.
-7. `POST /api/incidents/:id/notes`
-8. `GET /api/incidents?search=DNS&severity=High&status=New&sort=newest`
-9. `GET /api/incidents/dashboard`
-10. `DELETE /api/incidents/:id`
+1. `GET /api/health` (public)
+2. `POST /api/auth/register` with valid email/password
+3. `POST /api/auth/login` with valid and invalid credentials
+4. `GET /api/auth/me` with and without a session cookie
+5. `POST /api/auth/logout` and verify the cookie is cleared
+6. `GET /api/incidents/dashboard` without a session returns `401`
+7. `POST /api/incidents` with all required fields and a valid session.
+8. `GET /api/incidents`
+9. `GET /api/incidents/:id`
+10. `PATCH /api/incidents/:id` with a severity change.
+11. `PATCH /api/incidents/:id` with `status: Resolved`.
+12. `POST /api/incidents/:id/notes`
+13. `GET /api/incidents?search=DNS&severity=High&status=New&sort=newest`
+14. `DELETE /api/incidents/:id`
 
 ## Invalid Request Tests
 

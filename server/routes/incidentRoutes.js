@@ -9,9 +9,11 @@ import {
   updateIncident,
 } from "../controllers/incidentController.js";
 import { validateObjectId } from "../middleware/validateObjectId.js";
+import { authenticate } from "../middleware/authenticate.js";
 
 const router = express.Router();
 
+router.use(authenticate);
 router.get("/dashboard", getDashboard);
 router.route("/").get(getIncidents).post(createIncident);
 router.route("/:id").get(validateObjectId, getIncident).patch(validateObjectId, updateIncident).delete(validateObjectId, deleteIncident);

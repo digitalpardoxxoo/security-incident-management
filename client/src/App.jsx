@@ -5,11 +5,15 @@ import Incidents from "./pages/Incidents";
 import IncidentForm from "./pages/IncidentForm";
 import IncidentDetails from "./pages/IncidentDetails";
 import Guide from "./pages/Guide";
+import AuthPage from "./pages/AuthPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
   return (
     <Routes>
-      <Route element={<AppLayout />}>
+      <Route path="/login" element={<AuthPage mode="login" />} />
+      <Route path="/register" element={<AuthPage mode="register" />} />
+      <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
         <Route index element={<Dashboard />} />
         <Route path="guide" element={<Guide />} />
         <Route path="incidents" element={<Incidents />} />

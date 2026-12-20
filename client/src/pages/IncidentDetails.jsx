@@ -19,7 +19,7 @@ export default function IncidentDetails() {
 
   async function addNote(e) {
     e.preventDefault(); setError(""); setSuccess("");
-    try { const res = await incidentApi.addNote(id, { text: note, analyst: incident.assignedAnalyst }); setIncident(res.data.data); setNote(""); setSuccess("Investigation note added"); await load(); } catch (err) { setError(err.response?.data?.message || "Unable to add note"); }
+    try { const res = await incidentApi.addNote(id, { text: note }); setIncident(res.data.data); setNote(""); setSuccess("Investigation note added"); await load(); } catch (err) { setError(err.response?.data?.message || "Unable to add note"); }
   }
 
   async function removeIncident() {

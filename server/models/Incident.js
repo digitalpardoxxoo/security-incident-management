@@ -6,7 +6,7 @@ const ipPattern =
 const investigationNoteSchema = new mongoose.Schema(
   {
     text: { type: String, required: true, trim: true, maxlength: 5000 },
-    analyst: { type: String, required: true, trim: true, maxlength: 100 },
+    analyst: { type: String, required: true, trim: true, maxlength: 254 },
   },
   { timestamps: true }
 );
