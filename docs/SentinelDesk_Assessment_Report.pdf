@@ -1,0 +1,177 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 4995 >>
+stream
+0.02 0.56 0.52 rg 0 778 612 14 re f
+BT /F2 9 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 758 Tm (SENTINELDESK  |  SOFTWARE DEVELOPMENT ASSESSMENT) Tj ET
+0.78 0.81 0.84 RG 54 48 m 558 48 l S
+BT /F1 8 Tf 0.35 0.4 0.47 rg 1 0 0 1 54 32 Tm (SentinelDesk  |  December 20, 2026) Tj ET
+BT /F1 8 Tf 0.35 0.4 0.47 rg 1 0 0 1 520 32 Tm (1) Tj ET
+BT /F2 23 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 742 Tm (SentinelDesk - MERN Assessment Report) Tj ET
+BT /F1 11 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 712 Tm (Practical MERN application | Candidate: Raghav Mahajan) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 686 Tm (                         ) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 673 Tm (Assessment: Software Developer Intern practical task) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 660 Tm (Prepared: December 20, 2026) Tj ET
+BT /F2 13 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 635 Tm (PROJECT SUMMARY) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 612 Tm (SentinelDesk is a security incident management application for small security operations teams. It) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 599 Tm (provides a shared workspace to report incidents, prioritize them by severity, investigate them,) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 586 Tm (and track resolution.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 568 Tm (The practical problem is that incident details and response progress can otherwise be spread) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 555 Tm (across messages and spreadsheets. SentinelDesk centralizes the incident queue, ownership,) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 542 Tm (investigation notes, activity history, and workload overview.) Tj ET
+BT /F2 13 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 517 Tm (LIVE LINKS AND REPOSITORY) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 494 Tm (- Public GitHub repository:) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 481 Tm (https://github.com/digitalpardoxxoo/security-incident-management) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 468 Tm (- Live application: https://sentineldesk-web.vercel.app) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 455 Tm (- Visual workflow guide: https://sentineldesk-web.vercel.app/guide) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 442 Tm (- API health endpoint: https://security-incident-management.vercel.app/api/health) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 424 Tm (The API health endpoint returns a healthy response. The application was exercised during) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 411 Tm (deployment: account access succeeded and an incident appeared in the shared workspace. The) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 398 Tm (demo-data button was added to the repository in commit bbf7a46; confirm that Vercel has deployed) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 385 Tm (this commit before demonstrating that button.) Tj ET
+BT /F2 13 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 360 Tm (MAIN FEATURES AND WORKFLOW) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 337 Tm (- Register and sign in with email and password.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 324 Tm (- Review incident totals, recent cases, severity distribution, and response status charts.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 311 Tm (- Search, filter, and sort the incident queue.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 298 Tm (- Create, view, edit, and delete incident records.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 285 Tm (- Assign analysts and track affected IPv4 addresses, categories, severity, and status.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 272 Tm (- Add investigation notes and review the activity timeline.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 259 Tm (- Use the visual guide to understand the incident-response workflow and dashboard.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 246 Tm (- Add seven fictional demo incidents without deleting existing records; repeated requests) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 233 Tm (add only missing examples.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 215 Tm (Typical workflow: sign in -> review the dashboard -> create or open an incident -> triage severity) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 202 Tm (and assignment -> add investigation notes -> update status -> resolve and review the activity) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 189 Tm (history.) Tj ET
+BT /F2 13 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 164 Tm (TECHNOLOGY AND ARCHITECTURE) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 141 Tm (- Frontend: React 18, Vite, React Router, Axios, Tailwind CSS, Recharts, and Lucide.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 128 Tm (- Backend: Node.js and Express.js REST API.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 115 Tm (- Database: MongoDB Atlas through Mongoose.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 102 Tm (- Authentication: bcrypt password hashing and one-hour JWT sessions in HttpOnly cookies.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 6185 >>
+stream
+0.02 0.56 0.52 rg 0 778 612 14 re f
+BT /F2 9 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 758 Tm (SENTINELDESK  |  SOFTWARE DEVELOPMENT ASSESSMENT) Tj ET
+0.78 0.81 0.84 RG 54 48 m 558 48 l S
+BT /F1 8 Tf 0.35 0.4 0.47 rg 1 0 0 1 54 32 Tm (SentinelDesk  |  December 20, 2026) Tj ET
+BT /F1 8 Tf 0.35 0.4 0.47 rg 1 0 0 1 520 32 Tm (2) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 742 Tm (Request flow: Analyst -> React/Vite client -> credentialed JSON requests -> Express/Node API ->) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 729 Tm (Mongoose -> MongoDB Atlas. The API serves authentication, dashboard, incident, and activity) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 716 Tm (operations. The frontend and API are deployed as separate Vercel projects.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 698 Tm (The code is organized into client/ for the React application and server/ for the Express app, API) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 685 Tm (routes, controllers, models, middleware, and tests.) Tj ET
+BT /F2 13 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 660 Tm (VALIDATION, ERRORS, AND CODE QUALITY) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 637 Tm (- Registration validates email and password length; bcrypt-compatible password input is) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 624 Tm (capped at 72 UTF-8 bytes.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 611 Tm (- Incident models validate required fields, severity/status enums, string limits, and IPv4) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 598 Tm (addresses.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 585 Tm (- Incident endpoints require an authenticated session. Browser origins are restricted to) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 572 Tm (the configured frontend origin.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 559 Tm (- API errors use JSON responses with appropriate status codes; the client displays) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 546 Tm (server-provided error messages where available.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 533 Tm (- The database connection is reused by serverless API requests.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 520 Tm (- Environment secrets are configured in the hosting provider, not committed to the) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 507 Tm (repository.) Tj ET
+BT /F2 13 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 482 Tm (TESTING AND VERIFICATION) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 459 Tm (- Backend: npm test from server passes all 10 automated tests. Coverage includes health,) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 446 Tm (unauthenticated access, registration validation, rejected origins, logout, unknown routes,) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 433 Tm (and demo-data behavior.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 420 Tm (- Frontend: npm run build from client completes successfully. Vite reports an advisory that) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 407 Tm (the main JavaScript chunk exceeds 500 kB.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 394 Tm (- Live smoke checks: the public API health route responded successfully; the application) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 381 Tm (was used to sign in and create an incident. Database-backed CRUD is not fully covered by) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 368 Tm (automated tests and should be rechecked against a disposable test database before) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 355 Tm (evaluation.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 342 Tm (- Demo incidents: the API uses fixed, documentation-only IP addresses and inserts only) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 329 Tm (missing records. The legacy npm run seed script deletes incident/activity collections and) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 316 Tm (must only be used with a disposable development database.) Tj ET
+BT /F2 13 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 291 Tm (CODE0 DEVELOPMENT ACTIVITIES) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 268 Tm (1. Understanding and planning: Code0 helped inspect the existing React, Express, and Mongoose) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 255 Tm (structure and identify useful assessment improvements. I independently checked the routes, models,) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 242 Tm (and package scripts. This established the application workflow and implementation boundaries.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 229 Tm (2. API testing: Code0 helped separate the Express app from local server startup and build) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 216 Tm (database-independent API tests. I ran npm test; the current suite passes 10 tests. This made) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 203 Tm (authentication, validation, and error responses repeatable to verify.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 190 Tm (3. Visual workflow guide: Code0 helped create a responsive explanation of the incident lifecycle) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 177 Tm (and dashboard charts. I independently checked the guide against actual routes and chart behavior) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 164 Tm (and ran the client production build. The guide is available at /guide.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 151 Tm (4. Authentication and deployment debugging: Code0 helped wire registration/login, protected) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 138 Tm (incident APIs, session cookies, and Vercel configuration. I verified the relevant API tests and) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 125 Tm (production build; during deployment I checked the health endpoint and confirmed incident access in) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 112 Tm (the live application.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 99 Tm (5. Demo data workflow: Code0 helped add a button and protected API endpoint for seven fictional) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 86 Tm (incidents. I verified that existing incidents are preserved, repeated loads do not duplicate fixed) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2789 >>
+stream
+0.02 0.56 0.52 rg 0 778 612 14 re f
+BT /F2 9 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 758 Tm (SENTINELDESK  |  SOFTWARE DEVELOPMENT ASSESSMENT) Tj ET
+0.78 0.81 0.84 RG 54 48 m 558 48 l S
+BT /F1 8 Tf 0.35 0.4 0.47 rg 1 0 0 1 54 32 Tm (SentinelDesk  |  December 20, 2026) Tj ET
+BT /F1 8 Tf 0.35 0.4 0.47 rg 1 0 0 1 520 32 Tm (3) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 742 Tm (demo records, the endpoint requires authentication, and tests/build pass. Confirm the latest) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 729 Tm (Vercel deployment before demonstrating this update.) Tj ET
+BT /F2 13 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 704 Tm (KNOWN LIMITATIONS) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 681 Tm (- All registered accounts share one workspace; there is no tenant isolation, roles, email) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 668 Tm (verification, or password reset. Use fictional data only.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 655 Tm (- The Vercel Hobby setup uses broad Atlas network access because the deployment has no) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 642 Tm (static outbound IP. Use a least-privilege database user and strong unique credentials.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 629 Tm (- Automated API tests do not exercise complete MongoDB-backed registration and CRUD) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 616 Tm (workflows.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 603 Tm (- The frontend bundle-size advisory remains; the production build still succeeds.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 590 Tm (- The local seed script clears incident and activity collections. It is documented for) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 66 577 Tm (disposable development databases only.) Tj ET
+BT /F2 13 Tf 0.02 0.56 0.52 rg 1 0 0 1 54 552 Tm (LOCAL SETUP) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 529 Tm (Requirements: Node.js 18+ and MongoDB running locally or an Atlas connection string.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 511 Tm (1. In server/, install dependencies, copy .env.example to .env, and set MONGODB_URI and a private) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 498 Tm (JWT_SECRET.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 485 Tm (2. Start the API with npm run dev from server/.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 472 Tm (3. In client/, install dependencies, copy .env.example to .env, set VITE_API_URL to the API URL) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 459 Tm (plus /api, and run npm run dev.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 446 Tm (4. Open http://localhost:5173.) Tj ET
+BT /F1 9.5 Tf 0.1 0.14 0.2 rg 1 0 0 1 54 428 Tm (For hosted deployment instructions and the API route list, see the repository README.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+10 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000264 00000 n 
+0000005311 00000 n 
+0000005448 00000 n 
+0000011685 00000 n 
+0000011822 00000 n 
+0000014663 00000 n 
+0000014760 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+14863
+%%EOF

@@ -2,6 +2,11 @@
 
 SentinelDesk is a MERN security incident management application for security operations teams. It provides a shared workflow to report, prioritize, investigate and resolve incidents, with a dashboard for understanding the current workload.
 
+**Live application:** https://sentineldesk-web.vercel.app
+**Visual guide:** https://sentineldesk-web.vercel.app/guide
+**Assessment report:** [PDF](docs/SentinelDesk_Assessment_Report.pdf) | [Markdown source](docs/ASSESSMENT_REPORT.md)
+**Public repository:** https://github.com/digitalpardoxxoo/security-incident-management
+
 ## What you can do
 
 - Review incident totals and charts grouped by severity and response status.

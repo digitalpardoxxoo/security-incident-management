@@ -1,33 +1,35 @@
 # Code0 Development Activities
 
-This log records specific Code0-assisted work and how each result was independently checked.
+This log records five Code0-assisted tasks, what I checked independently, and the outcome.
 
-## 1. Understanding and planning the application
+## 1. Understanding and planning
 
-- **Code0 helped with:** Reviewing the existing SentinelDesk structure and shaping the assessment work into implementation and verification steps.
-- **Independent verification:** Read the React routes/pages, Express routes/controllers, Mongoose models, package scripts and environment examples in the checkout.
-- **Outcome:** Confirmed the existing product covers incident CRUD, dashboard summaries, notes and activity history; identified a visual guide and automated API checks as useful assessment additions.
+- **Code0 helped with:** Inspecting the existing application and mapping its React, Express, and Mongoose structure to the assessment requirements.
+- **Independent verification:** Read the routes, controllers, models, UI pages, and package scripts.
+- **Outcome:** Confirmed the incident CRUD, dashboard, notes, and activity history workflows and scoped assessment improvements.
 
-## 2. Making API behavior testable without MongoDB
+## 2. API testability and validation
 
-- **Code0 helped with:** Separating Express app setup from database connection startup and adding Node's built-in HTTP tests.
-- **Independent verification:** Ran `npm test` from `server`; all 3 tests passed for health response, malformed incident ID and unknown route.
-- **Outcome:** A small repeatable API check suite runs without database setup; database-backed workflows remain in the manual testing guide.
+- **Code0 helped with:** Separating Express app setup from local server startup and adding database-independent API tests.
+- **Independent verification:** Ran `npm test` from `server`; all 10 current tests pass.
+- **Outcome:** Health, authentication, validation, origin rejection, logout, unknown routes, and demo-data behavior can be checked repeatably without connecting to MongoDB.
 
-## 3. Building the visual incident-response guide
+## 3. Visual workflow guide
 
-- **Code0 helped with:** Adding a responsive guide page that explains the response stages, key workflows, incident information and dashboard chart meaning.
-- **Independent verification:** Ran `npm run build` from `client`; Vite completed the production build. Reviewed chart labels and guide links against the existing dashboard and incident routes.
-- **Outcome:** Visitors can navigate to **How it works** to understand the application before using the incident queue. Example chart figures are labeled illustrative.
+- **Code0 helped with:** Creating a responsive page explaining the incident-response lifecycle and dashboard charts.
+- **Independent verification:** Checked the guide against the actual routes and chart behavior, then ran `npm run build` from `client`.
+- **Outcome:** Users can open **How it works** before using the incident queue; illustrative guide charts are distinguished from live dashboard data.
 
-## 4. Preparing deployment and assessment documentation
+## 4. Authentication and deployment
 
-- **Code0 helped with:** Drafting Render Blueprint configuration and documenting MongoDB Atlas setup, environment variables, demo steps, API routes and limitations.
-- **Independent verification:** Checked that local `.env` files remain excluded by `.gitignore`, `.env.example` contains placeholders rather than credentials, and deployment documentation distinguishes repository hosting from running the MERN services.
-- **Outcome:** The repository contains deployment instructions and a Blueprint starter. A public deployment still requires connecting the repository and configuring the user's Render and Atlas accounts.
+- **Code0 helped with:** Wiring email/password authentication, protected API routes, session cookies, and deployment configuration; later it helped debug API URL, CORS, and Atlas connectivity issues.
+- **Independent verification:** Ran the backend tests and client production build, checked the public API health endpoint, and reviewed the deployment environment-variable split between frontend and API.
+- **Outcome:** The app was deployed as separate frontend and API projects; incident workflows require a valid session.
 
-## 5. Adding authentication before public access
+## 5. Safe demo incident loading
 
-- **Code0 helped with:** Implementing email/password registration and login, protected incident routes, secure session cookies, rate limits, and sign-out.
-- **Independent verification:** Ran `npm test` from `server`; all 8 API checks passed, including anonymous access denial, weak and bcrypt-overlong password rejection, disallowed Origin rejection and logout cookie clearing. Ran `npm run build` from `client`; Vite completed successfully.
-- **Outcome:** Incident workflows require a valid session. Security review findings about bcrypt's 72-byte input limit and client-controlled note authorship were fixed. Accounts intentionally share one demo workspace; do not use confidential incident data.
+- **Code0 helped with:** Adding a protected endpoint and UI action that appends seven fictional incidents without deleting existing records.
+- **Independent verification:** Tested authentication and idempotent demo-data behavior, ran the backend test suite, and built the frontend.
+- **Outcome:** Existing records are preserved, fixed demo IDs avoid duplicate batches, and documentation warns against running the destructive local seed script on production data.
+
+For the full assessment narrative, links, test results, and limitations, see [ASSESSMENT_REPORT.md](ASSESSMENT_REPORT.md).
