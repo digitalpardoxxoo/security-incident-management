@@ -20,6 +20,16 @@ With MongoDB configured and the API/client running:
 
 Each registered user can see and modify the shared incident workspace. Use only disposable demo data.
 
+## Vercel Deployment Smoke Checks
+
+After both Vercel projects are deployed:
+
+- Confirm `GET <API_URL>/api/health` returns `{"success":true,"status":"healthy"}`.
+- Open the frontend and refresh `/guide`, `/incidents` and `/login`; each path should serve the React app instead of a Vercel 404.
+- Register a demo user, confirm sign-in persists on refresh, and verify incident requests succeed.
+- Confirm a disallowed browser origin cannot read or change API data.
+- Check that API `CLIENT_URL`, frontend `VITE_API_URL`, `MONGODB_URI` and `JWT_SECRET` match the deployed services and that secrets exist only in provider settings.
+
 ## API Tests
 
 1. `GET /api/health` (public)

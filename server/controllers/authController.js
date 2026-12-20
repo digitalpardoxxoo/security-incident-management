@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 import { getJwtSecret, SESSION_COOKIE } from "../middleware/authenticate.js";
+import { connectDB } from "../config/db.js";
 
 const SESSION_TTL_MS = 60 * 60 * 1000;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -48,6 +49,7 @@ export async function register(req, res, next) {
     const { email, password } = req.body || {};
     validateCredentials(email, password);
     const normalizedEmail = email.trim().toLowerCase();
+    await connectDB();
     const passwordHash = await bcrypt.hash(password, 12);
     const user = await User.create({ email: normalizedEmail, passwordHash });
     setSessionCookie(res, user);
@@ -66,6 +68,7 @@ export async function login(req, res, next) {
     if (email.length > 254 || password.length > 128 || Buffer.byteLength(password, "utf8") > 72) {
       throw authError(400, "Invalid email or password");
     }
+    await connectDB();
     const user = await User.findOne({ email: email.trim().toLowerCase() }).select("+passwordHash");
     const validPassword = user && await bcrypt.compare(password, user.passwordHash);
     if (!validPassword) throw authError(401, "Invalid email or password");

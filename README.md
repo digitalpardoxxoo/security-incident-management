@@ -87,18 +87,27 @@ Requirements: Node.js 18+ and MongoDB running locally, or a MongoDB Atlas connec
 
 ## Deploy the full MERN application
 
-GitHub hosts the source code, but it does not run the Express API or MongoDB. The included `render.yaml` describes a Render web service for the API and a static site for the React client. Create a MongoDB Atlas database, then connect the GitHub repository to Render and deploy the Blueprint.
+GitHub hosts the source code, but it does not run the Express API or MongoDB. For Vercel, deploy two projects from the same GitHub repository:
 
-Configure these values in the Render dashboard; never commit credentials:
+1. Create an API project with **Root Directory** `server`. Vercel detects the exported Express app in `server/app.js` and runs it as a Node.js function.
+2. Create a frontend project with **Root Directory** `client`. Vercel builds the Vite app; `client/vercel.json` sends client-side routes to `index.html`.
+3. Configure the API project's environment variables:
 
-| Service | Variable | Value |
-|---|---|---|
-| API | `MONGODB_URI` | MongoDB Atlas connection string, with a database user restricted to this app's database |
-| API | `CLIENT_URL` | Exact public URL of the deployed Render static site |
-| API | `JWT_SECRET` | Private random secret of at least 32 characters; never commit it |
-| Client | `VITE_API_URL` | API's public URL followed by `/api`, e.g. `https://sentineldesk-api.onrender.com/api` |
+   | Variable | Value |
+   |---|---|
+   | `MONGODB_URI` | Atlas connection URI for the SentinelDesk database |
+   | `JWT_SECRET` | Private random secret of at least 32 characters |
+   | `CLIENT_URL` | Exact Vercel frontend origin, e.g. `https://sentineldesk-web.vercel.app` |
 
-Render service names and public URLs may differ or be unavailable. After the first deploy, set the variables to the actual URLs shown in Render and redeploy/restart the affected services. Allow the Render API service to connect to Atlas using its network-access settings. The live deployment requires your own Render and Atlas accounts; no credentials are stored in this repository.
+4. Configure the frontend project's `VITE_API_URL` to the actual API URL plus `/api`, e.g. `https://sentineldesk-api.vercel.app/api`.
+5. In MongoDB Atlas, create a database user limited to the SentinelDesk database. Vercel Hobby does not provide static outbound IPs; this setup requires Atlas Network Access to allow `0.0.0.0/0` (any IP). This increases network exposure, so use a strong unique database password and disposable demo data only.
+6. Redeploy both projects after environment variables are set. Verify `<API_URL>/api/health`, then register a demo account and test the incident workflows.
+
+Enter secrets directly in Vercel's Environment Variables UI. Never commit or share the completed MongoDB URI or JWT secret. Deployment requires your Vercel and Atlas accounts; this repository does not contain deployment credentials.
+
+### Render alternative
+
+The root `render.yaml` remains available for a Render Blueprint deployment. Configure `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL` and `VITE_API_URL` in Render's dashboard; the API service may require a payment method depending on your workspace.
 
 ## API
 
@@ -132,9 +141,10 @@ The automated checks cover the health response, authentication requirements, reg
 
 - All authenticated accounts share the same workspace; public registration is not suitable for confidential incident data.
 - There is no email verification, password recovery, per-user tenant isolation, or role-based access control.
+- The Vercel Hobby deployment setup requires broad Atlas network access because it has no static egress IP.
 - Incident IP validation currently accepts IPv4 addresses only.
 - Automated API tests do not exercise database-backed account registration/login or create/update/delete workflows; those require a running MongoDB instance.
-- Hosting is not provisioned by this repository. A live link requires deployment through your Render and Atlas accounts.
+- Hosting is not provisioned by this repository. A live link requires deployment through your Vercel and Atlas accounts.
 
 ## Code0 development experience
 
